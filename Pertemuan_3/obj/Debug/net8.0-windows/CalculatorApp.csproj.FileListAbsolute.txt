@@ -1,0 +1,14 @@
+D:\Sem 4\PBKK\Pertemuan_3\bin\Debug\net8.0-windows\CalculatorApp.exe
+D:\Sem 4\PBKK\Pertemuan_3\bin\Debug\net8.0-windows\CalculatorApp.deps.json
+D:\Sem 4\PBKK\Pertemuan_3\bin\Debug\net8.0-windows\CalculatorApp.runtimeconfig.json
+D:\Sem 4\PBKK\Pertemuan_3\bin\Debug\net8.0-windows\CalculatorApp.dll
+D:\Sem 4\PBKK\Pertemuan_3\bin\Debug\net8.0-windows\CalculatorApp.pdb
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\CalculatorApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\CalculatorApp.AssemblyInfoInputs.cache
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\CalculatorApp.AssemblyInfo.cs
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\CalculatorApp.csproj.CoreCompileInputs.cache
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\CalculatorApp.dll
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\refint\CalculatorApp.dll
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\CalculatorApp.pdb
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\CalculatorApp.genruntimeconfig.cache
+D:\Sem 4\PBKK\Pertemuan_3\obj\Debug\net8.0-windows\ref\CalculatorApp.dll
