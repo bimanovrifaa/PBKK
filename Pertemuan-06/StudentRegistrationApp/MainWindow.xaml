@@ -1,0 +1,590 @@
+<Window x:Class="StudentRegistrationApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Student Registration — SQL Server &amp; ADO.NET"
+        Width="1260"
+        Height="780"
+        MinWidth="980"
+        MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PaperCanvasBrush}"
+        FontFamily="{StaticResource UiSansFont}"
+        Foreground="{StaticResource InkCharcoalBrush}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Loaded="Window_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header Bar -->
+        <Border Grid.Row="0"
+                Background="{StaticResource LedgerSurfaceBrush}"
+                BorderBrush="{StaticResource HairlineBorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="24,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="4"
+                            Height="28"
+                            CornerRadius="2"
+                            Background="{StaticResource TealAccentBrush}"
+                            Margin="0,0,14,0" />
+                    <StackPanel>
+                        <TextBlock Text="STUDENT REGISTRATION CONSOLE"
+                                   FontFamily="{StaticResource DisplaySansFont}"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="{StaticResource InkCharcoalBrush}" />
+                        <TextBlock Text="Week 6 · Relasional SQL Server · ADO.NET Parameterized CRUD"
+                                   FontSize="12"
+                                   Foreground="{StaticResource SlateMutedBrush}"
+                                   Margin="0,1,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border x:Name="ConnectionPill"
+                            Background="{StaticResource SubtleSlateBrush}"
+                            BorderBrush="{StaticResource HairlineBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="10,6"
+                            Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse x:Name="ConnectionDot"
+                                     Width="7"
+                                     Height="7"
+                                     Fill="{StaticResource SlateMutedBrush}"
+                                     Margin="0,0,7,0" />
+                            <TextBlock x:Name="ConnectionStatusText"
+                                       Text="Menghubungkan..."
+                                       FontFamily="{StaticResource MonoFont}"
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource SlateSecondaryBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Button Content="Muat Ulang"
+                            Click="RefreshButton_Click"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="12,6"
+                            FontSize="12" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Asymmetric 2-Column Workspace -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT RAIL: Registration Form -->
+            <Border x:Name="FormPanel"
+                    Grid.Column="0"
+                    Background="{StaticResource LedgerSurfaceBrush}"
+                    BorderBrush="{StaticResource HairlineBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    VerticalAlignment="Top">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="3" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Sustained Signature Accent Stripe -->
+                    <Border x:Name="FormAccentStripe"
+                            Grid.Row="0"
+                            Background="{StaticResource ControlBorderBrush}"
+                            CornerRadius="8,8,0,0" />
+
+                    <!-- Form Header -->
+                    <Border Grid.Row="1"
+                            BorderBrush="{StaticResource HairlineBorderBrush}"
+                            BorderThickness="0,0,0,1"
+                            Padding="18,14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Form Mahasiswa"
+                                           FontFamily="{StaticResource DisplaySansFont}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource InkCharcoalBrush}" />
+                                <TextBlock Text="Validasi 10 digit NIM, email, prodi &amp; tanggal lahir"
+                                           FontSize="11.5"
+                                           Foreground="{StaticResource SlateMutedBrush}"
+                                           Margin="0,2,0,0" />
+                            </StackPanel>
+
+                            <Border x:Name="ModeBadge"
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource SubtleSlateBrush}"
+                                    BorderBrush="{StaticResource HairlineBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    Padding="8,3">
+                                <TextBlock x:Name="ModeBadgeText"
+                                           Text="INPUT BARU"
+                                           FontFamily="{StaticResource MonoFont}"
+                                           FontSize="10.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource SlateSecondaryBrush}" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Form Controls -->
+                    <StackPanel x:Name="FormFieldsPanel" Grid.Row="2" Margin="18,15,18,18">
+                        <TextBlock Text="NIM (10 digit angka)" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="NimTextBox"
+                                 MaxLength="10"
+                                 FontFamily="{StaticResource MonoFont}"
+                                 Style="{StaticResource RegistrarTextBoxStyle}"
+                                 Margin="0,0,0,11" />
+
+                        <TextBlock Text="Nama Lengkap" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="FullNameTextBox"
+                                 MaxLength="100"
+                                 Style="{StaticResource RegistrarTextBoxStyle}"
+                                 Margin="0,0,0,11" />
+
+                        <TextBlock Text="Email" Style="{StaticResource FieldLabelStyle}" />
+                        <TextBox x:Name="EmailTextBox"
+                                 MaxLength="100"
+                                 Style="{StaticResource RegistrarTextBoxStyle}"
+                                 Margin="0,0,0,11" />
+
+                        <TextBlock Text="Program Studi" Style="{StaticResource FieldLabelStyle}" />
+                        <ComboBox x:Name="ProgramComboBox"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValuePath="ProgramId"
+                                  Style="{StaticResource RegistrarComboBoxStyle}"
+                                  Margin="0,0,0,11" />
+
+                        <Grid Margin="0,0,0,13">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Jenis Kelamin" Style="{StaticResource FieldLabelStyle}" />
+                                <ComboBox x:Name="GenderComboBox"
+                                          SelectedValuePath="Tag"
+                                          Style="{StaticResource RegistrarComboBoxStyle}">
+                                    <ComboBoxItem Content="Laki-laki" Tag="L" />
+                                    <ComboBoxItem Content="Perempuan" Tag="P" />
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Tanggal Lahir" Style="{StaticResource FieldLabelStyle}" />
+                                <DatePicker x:Name="BirthDatePicker"
+                                            Height="35"
+                                            VerticalContentAlignment="Center"
+                                            FontFamily="{StaticResource MonoFont}"
+                                            FontSize="12.5"
+                                            BorderBrush="{StaticResource ControlBorderBrush}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Inline Form Error -->
+                        <Border x:Name="FormErrorBanner"
+                                Visibility="Collapsed"
+                                Background="{StaticResource CrimsonTintBrush}"
+                                BorderBrush="{StaticResource CrimsonBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="10,8"
+                                Margin="0,0,0,11">
+                            <TextBlock x:Name="FormErrorText"
+                                       FontSize="12"
+                                       Foreground="{StaticResource CrimsonSemanticBrush}"
+                                       TextWrapping="Wrap" />
+                        </Border>
+
+                        <!-- Inline Form Success -->
+                        <Border x:Name="FormSuccessBanner"
+                                Visibility="Collapsed"
+                                Background="{StaticResource EmeraldTintBrush}"
+                                BorderBrush="{StaticResource EmeraldBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="10,8"
+                                Margin="0,0,0,11">
+                            <TextBlock x:Name="FormSuccessText"
+                                       FontSize="12"
+                                       Foreground="{StaticResource EmeraldSemanticBrush}"
+                                       TextWrapping="Wrap" />
+                        </Border>
+
+                        <!-- Save + Reset Buttons -->
+                        <Grid Margin="0,2,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Button x:Name="SaveButton"
+                                    Grid.Column="0"
+                                    Content="Simpan Mahasiswa"
+                                    Click="SaveButton_Click"
+                                    Style="{StaticResource PrimaryButtonStyle}" />
+
+                            <Button x:Name="ResetButton"
+                                    Grid.Column="2"
+                                    Content="Reset"
+                                    Click="ResetButton_Click"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                        </Grid>
+
+                        <!-- Delete Button (visible in Edit mode) -->
+                        <Button x:Name="DeleteButton"
+                                Content="Hapus Mahasiswa Terpilih"
+                                Visibility="Collapsed"
+                                Click="DeleteButton_Click"
+                                Style="{StaticResource DangerButtonStyle}"
+                                Margin="0,8,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT WORKSPACE: Relational Telemetry Strip + Search + DataGrid -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- SIGNATURE ELEMENT: Relational Cohort Telemetry Strip -->
+                <Border Grid.Row="0"
+                        Background="{StaticResource LedgerSurfaceBrush}"
+                        BorderBrush="{StaticResource HairlineBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Margin="0,0,0,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1.2*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                BorderBrush="{StaticResource HairlineBorderBrush}"
+                                BorderThickness="0,0,1,0"
+                                Padding="16,13">
+                            <StackPanel>
+                                <TextBlock Text="TOTAL MAHASISWA"
+                                           FontSize="10.5"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource SlateMutedBrush}" />
+                                <TextBlock x:Name="TotalStudentsText"
+                                           Text="0"
+                                           FontFamily="{StaticResource MonoFont}"
+                                           FontSize="26"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource InkCharcoalBrush}"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                BorderBrush="{StaticResource HairlineBorderBrush}"
+                                BorderThickness="0,0,1,0"
+                                Padding="16,13">
+                            <StackPanel>
+                                <TextBlock Text="PROGRAM STUDI"
+                                           FontSize="10.5"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource SlateMutedBrush}" />
+                                <TextBlock x:Name="TotalProgramsText"
+                                           Text="0"
+                                           FontFamily="{StaticResource MonoFont}"
+                                           FontSize="26"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource InkCharcoalBrush}"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2"
+                                BorderBrush="{StaticResource HairlineBorderBrush}"
+                                BorderThickness="0,0,1,0"
+                                Padding="16,13">
+                            <StackPanel>
+                                <TextBlock Text="TOTAL KRS AKTIF"
+                                           FontSize="10.5"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource SlateMutedBrush}" />
+                                <TextBlock x:Name="TotalRegistrationsText"
+                                           Text="0"
+                                           FontFamily="{StaticResource MonoFont}"
+                                           FontSize="26"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource TealAccentBrush}"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="3" Padding="16,13">
+                            <StackPanel>
+                                <TextBlock Text="RATA-RATA MK / MHS"
+                                           FontSize="10.5"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource SlateMutedBrush}" />
+                                <TextBlock x:Name="AvgCoursesText"
+                                           Text="0.0"
+                                           FontFamily="{StaticResource MonoFont}"
+                                           FontSize="26"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource SlateSecondaryBrush}"
+                                           Margin="0,3,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Global Database Error Banner -->
+                <Border x:Name="GlobalErrorBanner"
+                        Grid.Row="1"
+                        Visibility="Collapsed"
+                        Background="{StaticResource CrimsonTintBrush}"
+                        BorderBrush="{StaticResource CrimsonBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="14,10"
+                        Margin="0,0,0,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="GlobalErrorText"
+                                   Grid.Column="0"
+                                   FontSize="12.5"
+                                   Foreground="{StaticResource CrimsonSemanticBrush}"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,12,0" />
+                        <Button Grid.Column="1"
+                                Content="Coba Lagi"
+                                Click="RefreshButton_Click"
+                                Style="{StaticResource DangerButtonStyle}"
+                                Padding="12,6"
+                                FontSize="12" />
+                    </Grid>
+                </Border>
+
+                <!-- Search Bar -->
+                <Grid Grid.Row="2" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0">
+                        <TextBox x:Name="SearchTextBox"
+                                 Style="{StaticResource RegistrarTextBoxStyle}"
+                                 Padding="12,9"
+                                 KeyDown="SearchTextBox_KeyDown" />
+                        <TextBlock Text="Cari mahasiswa berdasarkan NIM atau Nama..."
+                                   IsHitTestVisible="False"
+                                   FontSize="13"
+                                   Foreground="{StaticResource SlateMutedBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="13,0,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=SearchTextBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+
+                    <Button x:Name="SearchButton"
+                            Grid.Column="2"
+                            Content="Cari"
+                            Click="SearchButton_Click"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="20,9" />
+
+                    <Button x:Name="ClearSearchButton"
+                            Grid.Column="3"
+                            Content="Tampilkan Semua"
+                            Visibility="Collapsed"
+                            Click="ClearSearchButton_Click"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="8,0,0,0" />
+                </Grid>
+
+                <!-- DataGrid Ledger -->
+                <Border Grid.Row="3"
+                        Background="{StaticResource LedgerSurfaceBrush}"
+                        BorderBrush="{StaticResource HairlineBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        ClipToBounds="True">
+                    <Grid>
+                        <ProgressBar x:Name="LoadingBar"
+                                     Height="3"
+                                     VerticalAlignment="Top"
+                                     IsIndeterminate="True"
+                                     Foreground="{StaticResource TealAccentBrush}"
+                                     Background="Transparent"
+                                     BorderThickness="0"
+                                     Visibility="Collapsed"
+                                     Panel.ZIndex="2" />
+
+                        <DataGrid x:Name="StudentsDataGrid"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  CanUserResizeRows="False"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="None"
+                                  BorderThickness="0"
+                                  Background="{StaticResource LedgerSurfaceBrush}"
+                                  RowHeight="44"
+                                  SelectionMode="Single"
+                                  SelectionUnit="FullRow"
+                                  SelectionChanged="StudentsDataGrid_SelectionChanged"
+                                  ColumnHeaderStyle="{StaticResource RegistrarDataGridColumnHeaderStyle}"
+                                  RowStyle="{StaticResource RegistrarDataGridRowStyle}"
+                                  CellStyle="{StaticResource RegistrarDataGridCellStyle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="NIM" Binding="{Binding Nim}" Width="112">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                            <Setter Property="FontSize" Value="12.5" />
+                                            <Setter Property="FontWeight" Value="SemiBold" />
+                                            <Setter Property="Foreground" Value="{StaticResource InkCharcoalBrush}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="NAMA LENGKAP" Binding="{Binding FullName}" Width="1.25*">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontSize" Value="13" />
+                                            <Setter Property="FontWeight" Value="SemiBold" />
+                                            <Setter Property="Foreground" Value="{StaticResource InkCharcoalBrush}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="PROGRAM STUDI" Binding="{Binding ProgramName}" Width="1.1*">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontSize" Value="12.5" />
+                                            <Setter Property="Foreground" Value="{StaticResource SlateSecondaryBrush}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="JK" Binding="{Binding Gender}" Width="46">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                            <Setter Property="FontSize" Value="12" />
+                                            <Setter Property="Foreground" Value="{StaticResource SlateSecondaryBrush}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <DataGridTextColumn Header="LAHIR" Binding="{Binding BirthDateDisplay}" Width="98">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+                                            <Setter Property="FontSize" Value="12" />
+                                            <Setter Property="Foreground" Value="{StaticResource SlateMutedBrush}" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+
+                                <!-- Sustained Signature Element: Course Load Pill -->
+                                <DataGridTemplateColumn Header="KRS" Width="76">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{StaticResource TealTintBrush}"
+                                                    BorderBrush="{StaticResource TealBorderBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Padding="7,2"
+                                                    HorizontalAlignment="Left">
+                                                <TextBlock Text="{Binding CourseCountBadge}"
+                                                           FontFamily="{StaticResource MonoFont}"
+                                                           FontSize="11.5"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{StaticResource TealAccentBrush}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Empty State Composition -->
+                        <Border x:Name="EmptyStatePanel"
+                                Visibility="Collapsed"
+                                Background="{StaticResource LedgerSurfaceBrush}"
+                                Margin="0,38,0,0"
+                                Padding="32">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="380">
+                                <TextBlock Text="Belum ada data mahasiswa yang cocok"
+                                           FontFamily="{StaticResource DisplaySansFont}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource InkCharcoalBrush}"
+                                           TextAlignment="Center" />
+                                <TextBlock Text="Tambahkan mahasiswa melalui formulir di sebelah kiri, atau kosongkan kata kunci pencarian untuk menampilkan seluruh data."
+                                           FontSize="12.5"
+                                           Foreground="{StaticResource SlateMutedBrush}"
+                                           TextWrapping="Wrap"
+                                           TextAlignment="Center"
+                                           Margin="0,6,0,14" />
+                                <Button Content="Tampilkan Semua Mahasiswa"
+                                        Click="ClearSearchButton_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

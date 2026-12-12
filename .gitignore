@@ -1,0 +1,35 @@
+# Secrets & Environment Files (NEVER commit)
+.env
+.env.local
+.env.*.local
+php-local.ini
+
+# .NET / WPF Build & IDE Artifacts
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+*.cache
+
+# PHP / CodeIgniter 4 Runtime & Dependencies
+**/vendor/
+**/writable/cache/*
+!**/writable/cache/index.html
+!**/writable/cache/.htaccess
+**/writable/logs/*
+!**/writable/logs/index.html
+!**/writable/logs/.htaccess
+**/writable/session/*
+!**/writable/session/index.html
+!**/writable/session/.htaccess
+**/writable/debugbar/*
+!**/writable/debugbar/index.html
+!**/writable/debugbar/.htaccess
+**/public/uploads/payments/*
+!**/public/uploads/payments/.gitkeep
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
