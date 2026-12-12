@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Controllers;
+
+use CodeIgniter\Controller;
+
+abstract class BaseController extends Controller
+{
+    protected $request;
+    protected $helpers = ['form', 'url', 'sisfo'];
+}

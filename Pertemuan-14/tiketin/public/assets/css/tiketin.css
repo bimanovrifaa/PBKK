@@ -1,0 +1,729 @@
+/* ==========================================================================
+   TIKETIN — "Grunge Rock dos Anos 90" Anti-Slop Design System
+   Raw, Gritty, Xerox Zine / Early 1990s Seattle Gig Flyer Aesthetic
+   Zero pure #000000 · Zero indigo/purple slop · Courier New Monospace
+   ========================================================================== */
+
+:root {
+  /* Core Palette (exact spec) */
+  --grunge-black: #2E2E2E;       /* Faded Black — primary ink / dark surface */
+  --grunge-black-deep: #222222;  /* Deeper charcoal (never pure #000000) */
+  --grunge-yellow: #B5A642;      /* Dirty Yellow — attention / warning / tape */
+  --grunge-red: #8C2727;         /* Muted Red — danger / stamp / accent */
+  --grunge-paper: #E9E1D4;       /* Off-White — newsprint canvas / cards */
+  --grunge-paper-light: #F2ECE1; /* Elevated card paper */
+  --grunge-paper-dark: #DDD3C2;  /* Aged paper secondary surface */
+  --grunge-olive: #6B8E23;       /* Olive Drab — valid / success */
+  --grunge-denim: #3B5998;       /* Denim Blue — secondary accent / focus */
+  --grunge-grey: #7A7A7A;        /* Concrete Grey — muted text / rules */
+  --grunge-orange: #A84700;      /* Burnt Orange — warm secondary CTA */
+
+  /* Typography */
+  --font-grunge: 'Courier New', Courier, 'Lucida Console', monospace;
+
+  /* Geometry & Depth */
+  --radius-base: 8px;
+  --radius-sm: 4px;
+  --shadow-zine: 4px 4px 0px #2E2E2E;
+  --shadow-zine-sm: 2px 2px 0px #2E2E2E;
+  --shadow-zine-hover: 6px 6px 0px #2E2E2E;
+
+  /* Z-Index Contract */
+  --z-base: 0;
+  --z-sticky-nav: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 500;
+
+  /* Bootstrap 5 Variable Overrides */
+  --bs-body-font-family: var(--font-grunge);
+  --bs-body-bg: var(--grunge-paper);
+  --bs-body-color: var(--grunge-black);
+  --bs-primary: var(--grunge-black);
+  --bs-secondary: var(--grunge-grey);
+  --bs-success: var(--grunge-olive);
+  --bs-danger: var(--grunge-red);
+  --bs-warning: var(--grunge-yellow);
+  --bs-info: var(--grunge-denim);
+  --bs-border-color: #2E2E2E;
+  --bs-border-radius: var(--radius-base);
+}
+
+/* Base & Xerox Paper Grain */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: var(--font-grunge);
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--grunge-paper);
+  color: var(--grunge-black);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(rgba(46, 46, 46, 0.055) 1px, transparent 0),
+    repeating-linear-gradient(
+      0deg,
+      rgba(46, 46, 46, 0.018) 0px,
+      rgba(46, 46, 46, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-size: 18px 18px, 100% 3px;
+}
+
+/* Subtle Xerox Noise Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-overlay);
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Typography Hierarchy & Tabular Numbers */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-grunge);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--grunge-black);
+}
+
+p {
+  max-width: 72ch;
+}
+
+.tabular-nums,
+.price-figure,
+.kpi-value,
+table td {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: var(--grunge-denim);
+  transition: color 160ms ease-out;
+}
+
+a:hover {
+  color: var(--grunge-red);
+}
+
+/* Accessible Focus Rings (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid var(--grunge-denim) !important;
+  outline-offset: 2px !important;
+}
+
+/* Container Containment (1280px max) */
+.container-zine {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* ==========================================================================
+   Navigation (Sticky Zine Masthead)
+   ========================================================================== */
+.navbar-tiketin {
+  background-color: var(--grunge-paper-light);
+  border-bottom: 2px solid var(--grunge-black);
+  z-index: var(--z-sticky-nav);
+  box-shadow: 0 3px 0 rgba(46, 46, 46, 0.12);
+}
+
+.brand-logo {
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+  color: var(--grunge-black) !important;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.brand-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--grunge-black);
+  color: var(--grunge-yellow);
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--grunge-black);
+  transform: rotate(-3deg);
+}
+
+.navbar-tiketin .nav-link {
+  color: var(--grunge-black);
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.navbar-tiketin .nav-link:hover,
+.navbar-tiketin .nav-link.active {
+  background-color: var(--grunge-black);
+  color: var(--grunge-paper);
+  border-color: var(--grunge-black);
+}
+
+/* ==========================================================================
+   Buttons — 8-State Tactile Feedback System
+   ========================================================================== */
+.btn {
+  font-family: var(--font-grunge);
+  font-weight: 600;
+  border-radius: var(--radius-base);
+  transition: background-color 160ms ease-out, color 160ms ease-out, transform 80ms ease-out, box-shadow 160ms ease-out;
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-tiketin,
+.btn-primary {
+  background-color: var(--grunge-black);
+  border: 1.5px solid var(--grunge-black);
+  color: var(--grunge-paper);
+  padding: 0.65rem 1.2rem;
+  box-shadow: var(--shadow-zine-sm);
+}
+
+.btn-tiketin:hover,
+.btn-primary:hover {
+  background-color: var(--grunge-black-deep);
+  border-color: var(--grunge-black-deep);
+  color: var(--grunge-yellow);
+  box-shadow: var(--shadow-zine);
+}
+
+.btn-tiketin:focus-visible,
+.btn-primary:focus-visible {
+  background-color: var(--grunge-black);
+  color: var(--grunge-yellow);
+  box-shadow: none;
+}
+
+.btn-grunge-orange {
+  background-color: var(--grunge-orange);
+  border: 1.5px solid var(--grunge-black);
+  color: var(--grunge-paper-light);
+  padding: 0.65rem 1.2rem;
+  box-shadow: var(--shadow-zine-sm);
+}
+
+.btn-grunge-orange:hover {
+  background-color: #8f3c00;
+  color: var(--grunge-paper-light);
+  box-shadow: var(--shadow-zine);
+}
+
+.btn-outline-primary,
+.btn-outline-secondary {
+  background-color: transparent;
+  border: 1.5px solid var(--grunge-black);
+  color: var(--grunge-black);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover {
+  background-color: var(--grunge-paper-dark);
+  border-color: var(--grunge-black);
+  color: var(--grunge-black);
+}
+
+.btn-success {
+  background-color: var(--grunge-olive);
+  border: 1.5px solid var(--grunge-black);
+  color: var(--grunge-paper-light);
+  box-shadow: var(--shadow-zine-sm);
+}
+
+.btn-success:hover {
+  background-color: #5a791d;
+  border-color: var(--grunge-black);
+  color: var(--grunge-paper-light);
+}
+
+.btn-danger {
+  background-color: var(--grunge-red);
+  border: 1.5px solid var(--grunge-black);
+  color: var(--grunge-paper-light);
+}
+
+.btn-danger:hover {
+  background-color: #741f1f;
+  border-color: var(--grunge-black);
+  color: var(--grunge-paper-light);
+}
+
+.btn-outline-danger {
+  border: 1.5px solid var(--grunge-red);
+  color: var(--grunge-red);
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--grunge-red);
+  color: var(--grunge-paper-light);
+}
+
+.btn-outline-warning {
+  border: 1.5px solid var(--grunge-orange);
+  color: var(--grunge-orange);
+}
+
+.btn-outline-warning:hover {
+  background-color: var(--grunge-yellow);
+  border-color: var(--grunge-black);
+  color: var(--grunge-black);
+}
+
+/* ==========================================================================
+   Hero Section — 90s Grunge Gig Flyer Asymmetric Masthead
+   ========================================================================== */
+.hero-tiketin {
+  background-color: var(--grunge-black);
+  color: var(--grunge-paper);
+  position: relative;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-bottom: 3px solid var(--grunge-yellow);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(233, 225, 212, 0.025) 0px,
+      rgba(233, 225, 212, 0.025) 2px,
+      transparent 2px,
+      transparent 8px
+    );
+}
+
+.hero-tiketin h1 {
+  font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+  line-height: 1.08;
+  color: var(--grunge-paper);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero-tiketin .highlight-stamp {
+  display: inline-block;
+  background-color: var(--grunge-yellow);
+  color: var(--grunge-black);
+  padding: 0.05em 0.28em;
+  transform: rotate(-1.2deg);
+  border: 1.5px solid var(--grunge-black-deep);
+}
+
+.hero-tiketin .hero-sub {
+  color: #CFC6B7;
+  max-width: 60ch;
+}
+
+/* Torn Paper Edge Divider */
+.torn-divider-bottom {
+  position: relative;
+}
+
+.torn-divider-bottom::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 12px;
+  background-color: var(--grunge-paper);
+  clip-path: polygon(
+    0% 100%, 2% 25%, 5% 85%, 9% 15%, 13% 90%, 17% 30%, 21% 80%, 26% 10%,
+    30% 85%, 35% 25%, 40% 95%, 44% 20%, 49% 80%, 54% 15%, 59% 90%, 64% 30%,
+    69% 85%, 74% 15%, 79% 80%, 84% 25%, 89% 90%, 94% 20%, 98% 85%, 100% 35%, 100% 100%
+  );
+  z-index: 2;
+}
+
+/* Duct Tape Element */
+.grunge-tape {
+  position: relative;
+}
+
+.grunge-tape::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 22px;
+  width: 78px;
+  height: 22px;
+  background-color: rgba(181, 166, 66, 0.72);
+  border-left: 1px dashed rgba(46, 46, 46, 0.35);
+  border-right: 1px dashed rgba(46, 46, 46, 0.35);
+  transform: rotate(-3.5deg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.grunge-tape-right::before {
+  left: auto;
+  right: 22px;
+  transform: rotate(3.2deg);
+}
+
+/* Xerox Flyer Card (Hero Featured Ticket) */
+.flyer-card {
+  background-color: var(--grunge-paper);
+  color: var(--grunge-black);
+  border: 2px solid var(--grunge-black);
+  border-radius: var(--radius-base);
+  box-shadow: 7px 7px 0px var(--grunge-yellow);
+  transform: rotate(1deg);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.flyer-card:hover {
+  transform: rotate(0deg) translateY(-2px);
+  box-shadow: 9px 9px 0px var(--grunge-orange);
+}
+
+/* ==========================================================================
+   Asymmetric Zine Event Grid (No 3-Equal-Columns Slop!)
+   ========================================================================== */
+.zine-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.zine-item-featured {
+  grid-column: span 7;
+}
+
+.zine-item-side {
+  grid-column: span 5;
+}
+
+.zine-item-half {
+  grid-column: span 6;
+}
+
+.zine-item-wide {
+  grid-column: span 8;
+}
+
+.zine-item-narrow {
+  grid-column: span 4;
+}
+
+@media (max-width: 991px) {
+  .zine-item-featured,
+  .zine-item-side,
+  .zine-item-wide,
+  .zine-item-narrow {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 767px) {
+  .zine-grid {
+    grid-template-columns: 1fr;
+  }
+  .zine-item-featured,
+  .zine-item-side,
+  .zine-item-half,
+  .zine-item-wide,
+  .zine-item-narrow {
+    grid-column: span 1;
+  }
+}
+
+/* ==========================================================================
+   Cards, Event Cards, & Zine Stamps
+   ========================================================================== */
+.card,
+.event-card,
+.stat-card {
+  background-color: var(--grunge-paper-light);
+  border: 1.5px solid var(--grunge-black);
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-zine-sm);
+  color: var(--grunge-black);
+}
+
+.event-card {
+  overflow: visible;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-zine-hover);
+}
+
+.event-poster-wrap {
+  overflow: hidden;
+  border-top-left-radius: calc(var(--radius-base) - 1.5px);
+  border-top-right-radius: calc(var(--radius-base) - 1.5px);
+  border-bottom: 1.5px solid var(--grunge-black);
+}
+
+.event-poster-placeholder {
+  min-height: 185px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1.25rem;
+  color: var(--grunge-paper);
+  background-color: var(--grunge-black);
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(181, 166, 66, 0.12) 0px,
+      rgba(181, 166, 66, 0.12) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+  position: relative;
+}
+
+.event-poster-placeholder.tone-red {
+  background-color: var(--grunge-red);
+}
+
+.event-poster-placeholder.tone-olive {
+  background-color: #465d17;
+}
+
+.event-poster-placeholder.tone-denim {
+  background-color: #2b4273;
+}
+
+.event-poster-placeholder.tone-orange {
+  background-color: #7d3500;
+}
+
+.stamp-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--grunge-black);
+  border-radius: var(--radius-sm);
+  background-color: var(--grunge-yellow);
+  color: var(--grunge-black);
+}
+
+.stamp-tag-red {
+  background-color: var(--grunge-red);
+  color: var(--grunge-paper-light);
+}
+
+.stamp-tag-olive {
+  background-color: var(--grunge-olive);
+  color: var(--grunge-paper-light);
+}
+
+.stamp-tag-dark {
+  background-color: var(--grunge-black);
+  color: var(--grunge-paper);
+}
+
+/* Category Filter Tabs (Zine Cutouts) */
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 1.5px solid var(--grunge-black);
+  background-color: var(--grunge-paper-light);
+  color: var(--grunge-black);
+  text-decoration: none;
+  box-shadow: 2px 2px 0px rgba(46, 46, 46, 0.25);
+  transition: background-color 150ms ease-out, color 150ms ease-out, transform 100ms ease-out;
+}
+
+.cat-pill:hover {
+  background-color: var(--grunge-yellow);
+  color: var(--grunge-black);
+  transform: translateY(-1px);
+}
+
+.cat-pill.active {
+  background-color: var(--grunge-black);
+  color: var(--grunge-yellow);
+  box-shadow: var(--shadow-zine-sm);
+}
+
+/* ==========================================================================
+   Forms & Inputs (Explicit Label, Crisp 1px Border, Focus Ring)
+   ========================================================================== */
+.form-control,
+.form-select {
+  font-family: var(--font-grunge);
+  background-color: #FAF6EE;
+  color: var(--grunge-black);
+  border: 1.5px solid var(--grunge-black);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.8rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #FFFDF8;
+  border-color: var(--grunge-denim);
+  box-shadow: 0 0 0 2px rgba(59, 89, 152, 0.25);
+}
+
+.form-label {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--grunge-black);
+  margin-bottom: 0.35rem;
+}
+
+/* ==========================================================================
+   Tables, Badges & Alerts (Distressed Paper Ledger)
+   ========================================================================== */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-border-color: rgba(46, 46, 46, 0.35);
+  color: var(--grunge-black);
+  font-size: 0.92rem;
+}
+
+.table thead th,
+.table-light {
+  --bs-table-bg: var(--grunge-paper-dark);
+  background-color: var(--grunge-paper-dark) !important;
+  color: var(--grunge-black);
+  border-bottom: 2px solid var(--grunge-black);
+  font-weight: 700;
+}
+
+.badge {
+  font-family: var(--font-grunge);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--grunge-black);
+  letter-spacing: 0.02em;
+}
+
+.badge.bg-success { background-color: var(--grunge-olive) !important; color: #F2ECE1 !important; }
+.badge.bg-danger  { background-color: var(--grunge-red) !important; color: #F2ECE1 !important; }
+.badge.bg-warning { background-color: var(--grunge-yellow) !important; color: #2E2E2E !important; }
+.badge.bg-primary { background-color: var(--grunge-black) !important; color: #E9E1D4 !important; }
+.badge.bg-info    { background-color: var(--grunge-denim) !important; color: #F2ECE1 !important; }
+.badge.bg-secondary { background-color: var(--grunge-grey) !important; color: #F2ECE1 !important; }
+
+.bg-light {
+  background-color: var(--grunge-paper-dark) !important;
+}
+
+.text-primary { color: var(--grunge-black) !important; }
+.text-muted   { color: var(--grunge-grey) !important; }
+.text-success { color: #4A6616 !important; }
+.text-danger  { color: var(--grunge-red) !important; }
+
+.alert {
+  border: 1.5px solid var(--grunge-black);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-zine-sm);
+}
+
+.alert-success { background-color: #DCE7C4; color: #263609; }
+.alert-danger  { background-color: #EED1D1; color: #5C1616; }
+.alert-warning { background-color: #EFE9C3; color: #3A340B; }
+
+/* ==========================================================================
+   Admin / Organizer / Officer Backstage Sidebar
+   ========================================================================== */
+.admin-sidebar {
+  min-height: 100dvh;
+  background-color: var(--grunge-black);
+  color: var(--grunge-paper);
+  border-right: 3px solid var(--grunge-yellow);
+}
+
+.admin-sidebar .nav-link {
+  color: #D6CEC0;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+}
+
+.admin-sidebar .nav-link:hover {
+  background-color: rgba(233, 225, 212, 0.1);
+  color: var(--grunge-paper);
+  border-color: rgba(233, 225, 212, 0.25);
+}
+
+.admin-sidebar .nav-link.active {
+  background-color: var(--grunge-yellow);
+  color: var(--grunge-black);
+  border-color: var(--grunge-black-deep);
+}
+
+/* Footer */
+.footer-grunge {
+  background-color: var(--grunge-black);
+  color: var(--grunge-paper);
+  border-top: 3px solid var(--grunge-red);
+}
+
+/* ==========================================================================
+   Entry Reveal Animation (Fade + translateY 16px -> 0, 420ms ease-out)
+   ========================================================================== */
+@keyframes zineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zine-reveal {
+  animation: zineReveal 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.zine-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.zine-stagger > *:nth-child(2) { animation-delay: 80ms; }
+.zine-stagger > *:nth-child(3) { animation-delay: 160ms; }
+.zine-stagger > *:nth-child(4) { animation-delay: 240ms; }
+.zine-stagger > *:nth-child(5) { animation-delay: 320ms; }
+.zine-stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zine-reveal {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

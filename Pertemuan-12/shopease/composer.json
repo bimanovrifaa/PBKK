@@ -1,0 +1,27 @@
+{
+    "name": "shopease/product-crud",
+    "description": "ShopEase — Product Management, CRUD & Role Dashboards (PBKK Pertemuan 12)",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.1",
+        "codeigniter4/framework": "^4.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Config\\": "app/Config/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "scripts": {
+        "setup": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php spark shopease:setup"
+        ]
+    }
+}

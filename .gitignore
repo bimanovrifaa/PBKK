@@ -12,8 +12,11 @@ php-local.ini
 *.suo
 *.cache
 
-# PHP / CodeIgniter 4 Runtime & Dependencies
+# PHP / CodeIgniter 4 / Laravel Runtime & Dependencies
 **/vendor/
+**/node_modules/
+**/database/database.sqlite
+**/storage/logs/*.log
 **/writable/cache/*
 !**/writable/cache/index.html
 !**/writable/cache/.htaccess
